@@ -1,3 +1,5 @@
+# Files Git should NOT upload: caches, Mac clutter, the local
+# library folder (.venv) and any exported output.
 __pycache__/
 *.pyc
 .DS_Store

@@ -1,3 +1,5 @@
+# Extra libraries the web page (app.py) needs.
+# Install them with: pip install -r requirements.txt
 streamlit
 pandas
 numpy

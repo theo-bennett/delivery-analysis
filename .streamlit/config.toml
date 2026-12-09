@@ -1,3 +1,0 @@
-# Do not send anonymous usage statistics to Streamlit.
-[browser]
-gatherUsageStats = false

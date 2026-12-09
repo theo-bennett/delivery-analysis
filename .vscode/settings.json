@@ -5,5 +5,5 @@
   "git.confirmSync": false,
   "git.autofetch": true,
   "git.suggestSmartCommit": false,
-  "python.defaultInterpreterPath": "python3"
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
 }

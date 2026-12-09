@@ -13,6 +13,9 @@ header, which names the columns (delivery_id, date, depot_id, ...).
 # properly, so we don't have to split each line on commas ourselves.
 import csv
 
+# Our own min, max and mean functions, written in algorithms.py.
+from algorithms import get_values, find_min, find_max, calculate_mean
+
 # The name of the data file. Writing it once at the top means we only
 # have to change it in one place if the file is ever renamed.
 DATA_FILE = "deliveries.csv"
@@ -70,6 +73,12 @@ def main():
     records = load_deliveries(DATA_FILE)
     print("Loaded", count_records(records), "records")
     print("First record:", records[0])
+
+    # Try out our own algorithms on the delivery costs.
+    costs = get_values(records, "delivery_cost")
+    print("Cheapest delivery:", find_min(costs))
+    print("Most expensive delivery:", find_max(costs))
+    print("Average cost:", round(calculate_mean(costs), 2))
 
 
 # This line is true only when you run this file directly

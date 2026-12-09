@@ -1,24 +1,28 @@
 """Delivery Analysis App: loads deliveries.csv and shows a menu in the terminal."""
 
 import csv
-import os
+import os 
+# bring in Python's built-in tools for reading CSV files and finding files
 
 from algorithms import get_values, find_min, find_max, calculate_mean
 from analysis import NUMERIC_FIELDS, count_by, count_unique, values_for_stats
 from input_helpers import ask_menu_choice, ask_int
 
-# Find the CSV next to this file, so the program works from any folder.
+# Finds the CSV next to this file, so the program works from any folder.
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "deliveries.csv")
 
 
 def load_deliveries(filename):
-    """Read the CSV and return a list of dictionaries, one per delivery."""
+    """Load the delivery data from the CSV file.
+
+    Opens the file, reads each row as a dictionary, converts the number
+    columns from text to float/int so we can do maths with them, and adds
+    each delivery to a list. Returns that list (1,000 deliveries).
+    """
     records = []
     with open(filename, newline="") as file:
         reader = csv.DictReader(file)
         for row in reader:
-            # CSV values are read as text, so convert the number columns
-            # to float/int before doing any maths with them.
             row["latitude"] = float(row["latitude"])
             row["longitude"] = float(row["longitude"])
             row["parcel_weight_kg"] = float(row["parcel_weight_kg"])
